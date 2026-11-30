@@ -23,4 +23,6 @@ CLI 的 `--input` 支持 JSON 文件与标准输入 `-`。`--stop-at` 可以在�
 
 运行 `compare <原单据路径> <修订单据路径>` 可以得到变更阶段和业务交接动作。HTTP 可将两份单据作为 `original` 和 `amendment` 提交给 `/api/compare`。
 
+整单多段需求用 `plan-cuts --case regular|amendment`（或 `--input`）生成车间备料清单：多段可在同根库存料上套裁，小数长度与锯缝按十进制精确计入；修单时按 `cut_log` 下锯记录对账，已切料不退库；库存更新后旧预留能保尽保，但不致缺料。HTTP 入口为 `/api/cut_plan/plan`，样例单据见 `/api/cut_plan/scenarios/regular`。
+
 [业务规格](docs/SPEC.md)

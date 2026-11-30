@@ -1,0 +1,47 @@
+{
+  "order": "SO-2041",
+  "grade": "6063",
+  "temper": "T5",
+  "shape": "square",
+  "kerf_mm": 3,
+  "segments": [
+    { "ref": "A", "mm": 2500.5 },
+    { "ref": "B", "mm": 2400 },
+    { "ref": "C", "mm": 1600 },
+    { "ref": "E", "mm": 950 }
+  ],
+  "mill_stock": [
+    {
+      "sku": "SQ-07",
+      "grade": "6063",
+      "temper": "T5",
+      "shape": "square",
+      "mm": 6000
+    },
+    {
+      "sku": "SQ-08",
+      "grade": "6063",
+      "temper": "T6",
+      "shape": "square",
+      "mm": 6000
+    },
+    {
+      "sku": "SQ-09",
+      "grade": "6063",
+      "temper": "T5",
+      "shape": "square",
+      "mm": 2600
+    }
+  ],
+  "prior_plan": [
+    { "ref": "A", "sku": "SQ-07" },
+    { "ref": "B", "sku": "SQ-07" },
+    { "ref": "C", "sku": "SQ-09" },
+    { "ref": "D", "sku": "SQ-07" }
+  ],
+  "cut_log": [
+    { "ref": "A", "sku": "SQ-07", "mm": 2500.5 },
+    { "ref": "B", "sku": "SQ-07", "mm": 2400 },
+    { "ref": "D", "sku": "SQ-07", "mm": 800 }
+  ]
+}

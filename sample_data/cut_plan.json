@@ -1,0 +1,43 @@
+{
+  "order": "SO-2041",
+  "grade": "6063",
+  "temper": "T5",
+  "shape": "square",
+  "kerf_mm": 3,
+  "segments": [
+    { "ref": "A", "mm": 2500.5 },
+    { "ref": "B", "mm": 2400 },
+    { "ref": "C", "mm": 1500 },
+    { "ref": "D", "mm": 800 }
+  ],
+  "mill_stock": [
+    {
+      "sku": "SQ-07",
+      "grade": "6063",
+      "temper": "T5",
+      "shape": "square",
+      "mm": 6000
+    },
+    {
+      "sku": "SQ-08",
+      "grade": "6063",
+      "temper": "T6",
+      "shape": "square",
+      "mm": 6000
+    },
+    {
+      "sku": "SQ-09",
+      "grade": "6063",
+      "temper": "T5",
+      "shape": "square",
+      "mm": 2300
+    },
+    {
+      "sku": "RD-01",
+      "grade": "6063",
+      "temper": "T5",
+      "shape": "round",
+      "mm": 6000
+    }
+  ]
+}

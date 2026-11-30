@@ -3,6 +3,10 @@ import json
 import os
 
 SCENARIOS = {"regular": "alloy_query.json", "exception": "alloy_query_exception.json"}
+PLAN_SCENARIOS = {
+    "regular": "cut_plan.json",
+    "amendment": "cut_plan_amendment.json",
+}
 LOCAL_CASES = Path(__file__).resolve().parents[2] / "sample_data"
 MAX_DOCUMENT_CHARS = 1_000_000
 
@@ -44,8 +48,8 @@ def read_file(path: Path):
         raise DocumentError(f"无法读取 {path.name}") from exc
 
 
-def read_scenario(name):
-    filename = SCENARIOS.get(name)
+def read_scenario(name, registry=SCENARIOS):
+    filename = registry.get(name)
     if filename is None:
         raise DocumentError(f"找不到业务单据 {name}")
     sample_dir = Path(os.environ.get("CASE_DATA_DIR") or LOCAL_CASES)

@@ -5,9 +5,10 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, JsonValue
 
 from .comparison import compare
-from .documents import DocumentError, read_scenario
+from .cut_plan import service as cut_plan
+from .documents import PLAN_SCENARIOS, DocumentError, read_scenario
 from .receipt import verify
-from .workflow import STAGES, WorkflowError, probe, run
+from .workflow import STAGES, WorkflowError, prepare, probe, run
 
 app = FastAPI(title="铝材询料约束解析", version="1.0.0")
 
@@ -46,6 +47,31 @@ def demo(name: Literal["regular", "exception"]):
 
 
 app.post("/api/run")(run)
+
+
+@app.get("/api/cut_plan/scenarios/{name}")
+def cut_plan_scenario(name: Literal["regular", "amendment"]):
+    return {"case": name, "values": read_scenario(name, PLAN_SCENARIOS)}
+
+
+@app.post("/api/cut_plan/plan")
+def plan_cuts(document: dict[str, JsonValue]):
+    return prepare(document)
+
+
+@app.post("/api/cut_plan/inspect")
+def inspect_cut_plan(document: dict[str, JsonValue]):
+    try:
+        return cut_plan.inspect(document)
+    except ValueError as error:
+        raise WorkflowError(
+            "STAGE_INPUT_REJECTED", cut_plan.STAGE, getattr(error, "fields", [])
+        ) from error
+
+
+@app.get("/api/cut_plan/schema")
+def cut_plan_schema():
+    return cut_plan.schema()
 
 
 @app.post("/api/compare")

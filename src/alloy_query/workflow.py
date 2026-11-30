@@ -5,6 +5,7 @@ from .temper_alias import service as temper_alias
 from .length_units import service as length_units
 from .mill_lookup import service as mill_lookup
 from .quote_intake import service as quote_intake
+from .cut_plan import service as cut_plan
 from .documents import read_scenario
 from .receipt import seal
 
@@ -68,4 +69,13 @@ def probe(name, values=None):
     except ValueError as exc:
         raise WorkflowError(
             "STAGE_INPUT_REJECTED", name, getattr(exc, "fields", [])
+        ) from exc
+
+
+def prepare(values):
+    try:
+        return cut_plan.plan(values)
+    except ValueError as exc:
+        raise WorkflowError(
+            "STAGE_INPUT_REJECTED", cut_plan.STAGE, getattr(exc, "fields", [])
         ) from exc

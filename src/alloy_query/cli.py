@@ -4,9 +4,9 @@ import json
 import sys
 
 from .comparison import compare
-from .documents import SCENARIOS, read_file, read_scenario, read_stream
+from .documents import PLAN_SCENARIOS, SCENARIOS, read_file, read_scenario, read_stream
 from .receipt import verify
-from .workflow import STAGES, WorkflowError, probe, run
+from .workflow import STAGES, WorkflowError, prepare, probe, run
 
 
 def decision(args):
@@ -20,6 +20,22 @@ def decision(args):
     return run(values, stop_at=args.stop_at, summary=args.summary)
 
 
+def preparation(args):
+    values = (
+        read_stream(sys.stdin)
+        if args.input == "-"
+        else read_file(Path(args.input))
+        if args.input
+        else read_scenario(args.case, PLAN_SCENARIOS)
+    )
+    receipt = prepare(values)
+    return (
+        {key: receipt[key] for key in ("result", "receipt_sha256", "completed")}
+        if args.summary
+        else receipt
+    )
+
+
 def parser():
     cli = ArgumentParser(prog="alloy_query", description="铝材询料约束解析")
     sub = cli.add_subparsers(dest="command", required=True)
@@ -31,6 +47,13 @@ def parser():
     case.add_argument("--input")
     action.add_argument("--stop-at", choices=STAGES)
     action.add_argument("--summary", action="store_true")
+    prepare = sub.add_parser(
+        "plan-cuts", help="按整单多段需求生成车间备料清单（含锯缝与下锯对账）"
+    )
+    source = prepare.add_mutually_exclusive_group()
+    source.add_argument("--case", choices=PLAN_SCENARIOS, default="regular")
+    source.add_argument("--input")
+    prepare.add_argument("--summary", action="store_true")
     review = sub.add_parser("inspect")
     review.add_argument("stage", choices=STAGES)
     review.add_argument("--input", type=Path)
@@ -49,6 +72,8 @@ def main(argv=None):
         match task.command:
             case "qualify-inquiry":
                 result = decision(task)
+            case "plan-cuts":
+                result = preparation(task)
             case "inspect":
                 result = probe(
                     task.stage, read_file(task.input) if task.input else None
